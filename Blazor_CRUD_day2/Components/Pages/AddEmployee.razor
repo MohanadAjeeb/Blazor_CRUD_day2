@@ -1,0 +1,46 @@
+﻿@page "/addemployee"
+@using Blazor_CRUD_day2.Interface
+@using Blazor_CRUD_day2.Models
+@inject IEmployee _emp
+<h3>AddEmployee</h3>
+
+<EditForm Model="empModel" OnValidSubmit="Save" FormName="addemp" >
+    <label>Name:</label>
+    <InputText id="name" @bind-Value="empModel.Name" class="form-control" />
+    <br />
+    <label>Position:</label>
+    <InputText id="position" @bind-Value="empModel.Position" class="form-control" />
+    <br />
+    <label>office:</label>
+    <InputText id="office" @bind-Value="empModel.Office" class="form-control" />
+    <br />
+    <label>Salary:</label>
+    <InputNumber id="salary" @bind-Value="empModel.Salary" class="form-control" />
+    <br />
+    <label>created by:</label>
+    <InputNumber id="createdby" @bind-Value="empModel.CreatedBy" class="form-control" />
+    <br />
+    <label>Created Date:</label>
+    <InputDate id="createddate" @bind-Value="empModel.CreatedDate" class="form-control" />
+    <br />
+    <button class="btn btn-primary" type="submit">Save</button>
+</EditForm>
+`
+@code {
+
+    [SupplyParameterFromForm]
+    public Employee empModel { get; set; } = new Employee();
+
+    private void Save()
+    {
+        int i = _emp.AddEmployee(empModel);
+        if (i > 0)
+
+            Console.WriteLine("Data inserted");
+
+        else
+
+            Console.WriteLine("Data not inserted");
+
+    }
+}
